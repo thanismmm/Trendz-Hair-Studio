@@ -14,8 +14,8 @@ class Dashboardcard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-          height: 100,
-          padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
+          height: MediaQuery.of(context).size.width < 600 ? 120 : 150,
+          padding: const EdgeInsets.only(left: 15, right: 10, top: 15),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               // color: Theme.of(context).cardColor,
@@ -33,19 +33,19 @@ class Dashboardcard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Image.asset(
-                    "$imageurl",
+                    imageurl,
                     width: 50,
                   ),
                 ],
               ),
               Text(
-                "$title",
+                title,
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 3,
               )
             ],

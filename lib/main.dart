@@ -2,31 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trendz_merchant/Providers/theme_provider.dart';
 import 'package:trendz_merchant/Providers/user_provider.dart';
+import 'package:trendz_merchant/Services/api_services.dart';
 import 'package:trendz_merchant/pages/splashScreen.dart';
-import 'package:trendz_merchant/theming/dark_theme.dart';
 import 'package:trendz_merchant/theming/light_theme.dart';
 
 void main() {
-  runApp(MultiProvider(
-    providers: [
-      ChangeNotifierProvider(create: (_) => ThemeProvider()),
-      ChangeNotifierProvider(create: (_) => UserProvider()),
-    ],
-    child: const AuthWrapper(),
-  ));
+  runApp(
+    MultiProvider(
+      providers: [
+        // Non-ChangeNotifier providers first
+        Provider<ApiService>(create: (_) => ApiService()),
+        
+        // Then ChangeNotifier providers
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
-class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      darkTheme: darkTheme,
-      themeMode: Provider.of<ThemeProvider>(context).themeMode,
-      home: SplashScreen(),
+      home: const SplashScreen(),
+      // home: const GettingStart(),
     );
   }
 }

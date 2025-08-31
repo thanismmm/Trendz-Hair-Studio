@@ -18,28 +18,34 @@ class LoginScreen extends StatefulWidget {
 
   void handleLogin(BuildContext context,
       Future<Map<String, dynamic>> Function() loginMethod) async {
-    // Navigator.pushAndRemoveUntil(
-    //   context,
-    //   MaterialPageRoute(builder: (context) => const HomeScreen()),
-    //   (Route<dynamic> route) => false,
-    // );
     try {
       final response = await loginMethod();
-      // final user = User.fromJson(response);
-      // print(user.toJson());
+      final user = User.fromJson(response);
 
-      // await securestorage.write(key: "token", value: user.token);
-      // await securestorage.write(key: "userid", value: user.id.toString());
-      // await securestorage.write(key: "fullname", value: user.name);
-      // await securestorage.write(key: "email", value: user.email);
-      // await securestorage.write(key: "status", value: user.status.toString());
-      // await securestorage.write(
-      //     key: "saloon_id", value: user.saloon_id.toString());
-      // await securestorage.write(key: "image", value: user.image);
-      // await securestorage.write(key: "saloon_name", value: user.saloon_name);
-      // await securestorage.write(key: "branch", value: user.branch);
+      // Store all user data in secure storage
+      await securestorage.write(key: "token", value: user.token);
+      await securestorage.write(key: "userid", value: user.id.toString());
+      await securestorage.write(key: "fullname", value: user.name);
+      await securestorage.write(key: "email", value: user.email);
+      await securestorage.write(key: "status", value: user.status.toString());
+      await securestorage.write(
+          key: "saloon_id", value: user.saloon_id.toString());
+      await securestorage.write(key: "image", value: user.image);
+      await securestorage.write(
+          key: "saloon_name", value: user.saloon_name ?? '');
+      await securestorage.write(key: "branch", value: user.branch ?? '');
+      await securestorage.write(
+          key: "phone_number", value: user.phone_number ?? '');
 
-      // Provider.of<UserProvider>(context, listen: false).setUser(user);
+      // Store additional shop info if needed
+      await securestorage.write(
+          key: "shop_id", value: user.shop_id?.toString() ?? '');
+      await securestorage.write(key: "shop_code", value: user.shop_code ?? '');
+
+      // Update the user provider
+      Provider.of<UserProvider>(context, listen: false).setUser(user);
+
+      // Navigate to home screen
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:trendz_merchant/pages/App/Customers.dart';
 import 'package:trendz_merchant/pages/App/appointment.dart';
-
 import 'package:trendz_merchant/pages/App/dashboard.dart';
 import 'package:trendz_merchant/pages/App/settings.dart';
 import 'package:trendz_merchant/pages/App/offers.dart';
@@ -39,7 +38,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> _pages = [
-      Dashboard(),
+      Dashboard(
+        onNavigateToAppointments: () =>
+            _onNavTap(1), // Pass callback to switch to Appointment page
+      ),
       const Appointment(),
       const Offers(),
       ServiceManagementPage(),

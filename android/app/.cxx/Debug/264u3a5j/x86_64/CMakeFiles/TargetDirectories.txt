@@ -1,0 +1,2 @@
+C:/Users/Mohammed_Thanis/Desktop/trendz-merchant/android/app/.cxx/Debug/264u3a5j/x86_64/CMakeFiles/edit_cache.dir
+C:/Users/Mohammed_Thanis/Desktop/trendz-merchant/android/app/.cxx/Debug/264u3a5j/x86_64/CMakeFiles/rebuild_cache.dir

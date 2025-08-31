@@ -13,14 +13,12 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 40,
               ),
-              Container(
-                child: IconButton(
-                    onPressed: () => {Navigator.pop(context)},
-                    icon: const Icon(Icons.arrow_back_ios_new)),
-              ),
+              IconButton(
+                  onPressed: () => {Navigator.pop(context)},
+                  icon: const Icon(Icons.arrow_back_ios_new)),
               const SizedBox(
                 height: 30,
               ),
@@ -39,36 +37,36 @@ class ProfilePage extends StatelessWidget {
                     height: 20,
                   ),
                   Text(
-                    "Sharjun Hussain",
+                    "Mohammed Thanis",
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
-                    "Short Text Description ",
+                    "Description ",
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(
                     height: 20,
                   ),
-                  UserDetails(
+                  const UserDetails(
                     name: "Name",
-                    value: "Sharjun Hussain",
+                    value: "Mohammed Thanis",
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
-                  UserDetails(
+                  const UserDetails(
                     name: "Phone",
-                    value: "+9475 73 33 221",
+                    value: "+94763075074",
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
-                  UserDetails(
+                  const UserDetails(
                     name: "Email",
-                    value: "SharjunHussain@outlook.com",
+                    value: "thanis@gmail.com",
                   )
                 ],
               )

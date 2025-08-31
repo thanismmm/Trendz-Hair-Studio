@@ -30,8 +30,9 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
   void _openServiceDialog({Datum? service, int? index}) {
     TextEditingController nameController =
         TextEditingController(text: service?.name ?? '');
-    TextEditingController codecontroller =
-        TextEditingController(text: service?.code ?? '');
+    TextEditingController codecontroller = TextEditingController(
+      text: service?.code.replaceFirst('TR', '') ?? '',
+    );
     TextEditingController descriptionController =
         TextEditingController(text: service?.description ?? '');
     TextEditingController priceController =
@@ -52,10 +53,13 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
                   controller: nameController,
                   decoration: const InputDecoration(labelText: 'Service Name'),
                 ),
-                TextField(
-                  controller: codecontroller,
-                  decoration: const InputDecoration(labelText: 'Service Code'),
-                ),
+                TextFormField(
+                    controller: codecontroller,
+                    decoration: const InputDecoration(
+                      labelText: 'Service Code',
+                      prefixText:
+                          'TR',
+                    )),
                 TextField(
                   controller: descriptionController,
                   decoration: const InputDecoration(labelText: 'Description'),
@@ -95,7 +99,7 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
                   'description': descriptionController.text,
                   'price': double.parse(priceController.text),
                   'duration': int.parse(durationController.text),
-                  'code': codecontroller.text,
+                  'code': 'TR' + codecontroller.text,
                   'icon': "lib/assets/images/haircut.png",
                   'status': 1,
                 };
@@ -258,7 +262,7 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
             return Center(
               child: Column(
                 children: [
-                  Text('Failed to load services:'),
+                  const Text('The List is Empty, please add services first'),
                   ElevatedButton(
                     onPressed: () {
                       setState(() {
@@ -271,13 +275,13 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
               ),
             );
           } else if (snapshot.data!.data.isEmpty) {
-            return Center(
+            return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Iconsax.empty_wallet, size: 100),
-                  const SizedBox(height: 10),
-                  const Text('No services found'),
+                  Icon(Iconsax.empty_wallet, size: 100),
+                  SizedBox(height: 10),
+                  Text('No services found'),
                 ],
               ),
             );
@@ -301,7 +305,7 @@ class _ServiceManagementPageState extends State<ServiceManagementPage> {
                     selectedServices.add(service.id!);
                   });
                 },
-                leading: CircleAvatar(
+                leading: const CircleAvatar(
                   backgroundImage: AssetImage('lib/assets/images/haircut.png'),
                 ),
                 title: Text(service.name),

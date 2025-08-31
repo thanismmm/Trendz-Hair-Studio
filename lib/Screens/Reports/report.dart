@@ -62,7 +62,7 @@ class _SalesReportPageState extends State<SalesReportPage> {
                 ),
               ),
               const SizedBox(height: 20),
-
+    
               // Sales Overview Section (Just for context, remove if not needed)
               const Text(
                 "Sales Overview",
@@ -102,7 +102,7 @@ class _SalesReportPageState extends State<SalesReportPage> {
                 ),
               ),
               const SizedBox(height: 20),
-
+    
               // Appointments Trend (Line Chart)
               const Text(
                 "Appointments",
@@ -131,7 +131,7 @@ class _SalesReportPageState extends State<SalesReportPage> {
                 ),
               ),
               const SizedBox(height: 20),
-
+    
               // Revenue Bar Chart Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
